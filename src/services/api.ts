@@ -1,6 +1,31 @@
 //src/services/api.ts
 import axios from 'axios';
 
+// ---------- MONEY ROUNDING ----------
+// The database stores money as Decimal without a fixed scale, so an amount can
+// arrive as 1999.999999. Round money fields to 2 decimals here, so every screen
+// and receipt shows 1999.99. Quantities, counts and percentages stay as they are.
+const NOT_MONEY = /percent|pct|rate|qty|quantity|count|age|days|id$/i;
+const MONEY =
+    /amount|price|total|balance|paid|discount|credit|advance|cost|revenue|profit|cash|cheque|check|refund|change|tax|value|subtotal|grand|due|payment|tendered|net|gross|expense|opening|closing|salary|debit|outstanding/i;
+
+const round2 = (n: number) => Math.round((n + Number.EPSILON) * 100) / 100;
+
+const roundMoneyFields = (data: any, key = ''): any => {
+    if (Array.isArray(data)) {
+        for (let i = 0; i < data.length; i++) data[i] = roundMoneyFields(data[i], key);
+        return data;
+    }
+    if (data && typeof data === 'object' && !(data instanceof Blob) && !(data instanceof Date)) {
+        for (const k of Object.keys(data)) data[k] = roundMoneyFields(data[k], k);
+        return data;
+    }
+    if (typeof data === 'number' && MONEY.test(key) && !NOT_MONEY.test(key) && Number.isFinite(data)) {
+        return round2(data);
+    }
+    return data;
+};
+
 export const api = axios.create({
 
     // baseURL: "http://localhost:3009/api",
@@ -30,7 +55,12 @@ const bareAxios = axios.create({
 const AUTH_REFRESH_URL = "/auth/refresh";
 
 api.interceptors.response.use(
-    (response) => response,
+    (response) => {
+        if (response.data && typeof response.data === 'object' && !(response.data instanceof Blob)) {
+            response.data = roundMoneyFields(response.data);
+        }
+        return response;
+    },
     async (error) => {
         const original = error.config;
 
