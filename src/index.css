@@ -1,112 +1,99 @@
 @import "tailwindcss";
-/* :root {
-  --text: #6b6375;
-  --text-h: #08060d;
-  --bg: #fff;
-  --border: #e5e4e7;
-  --code-bg: #f4f3ec;
-  --accent: #aa3bff;
-  --accent-bg: rgba(170, 59, 255, 0.1);
-  --accent-border: rgba(170, 59, 255, 0.5);
-  --social-bg: rgba(244, 243, 236, 0.5);
-  --shadow:
-    rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
 
-  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --mono: ui-monospace, Consolas, monospace;
-
-  font: 18px/145% var(--sans);
-  letter-spacing: 0.18px;
-  color-scheme: light dark;
-  color: var(--text);
-  background: var(--bg);
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-
-  @media (max-width: 1024px) {
-    font-size: 16px;
-  }
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --text: #9ca3af;
-    --text-h: #f3f4f6;
-    --bg: #16171d;
-    --border: #2e303a;
-    --code-bg: #1f2028;
-    --accent: #c084fc;
-    --accent-bg: rgba(192, 132, 252, 0.15);
-    --accent-border: rgba(192, 132, 252, 0.5);
-    --social-bg: rgba(47, 48, 58, 0.5);
-    --shadow:
-      rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
-  }
-
-  #social .button-icon {
-    filter: invert(1) brightness(2);
-  }
-}
-
-#root {
-  width: 1126px;
-  max-width: 100%;
-  margin: 0 auto;
-  text-align: center;
-  border-inline: 1px solid var(--border);
-  min-height: 100svh;
-  display: flex;
-  flex-direction: column;
-  box-sizing: border-box;
+/* ============================================================
+   ROYAL RUBY THEME — maxta-pos
+   Ruby primary, burgundy secondary, deep wine surfaces,
+   champagne gold accents, warm ivory and blush paper tones.
+   ============================================================ */
+:root {
+  --royal-ruby: #a80e33;
+  --royal-ruby-light: #c4163f;
+  --royal-ruby-deep: #8a0b2a;
+  --royal-ruby-shade: #6b0820;
+  --royal-burgundy: #7a1436;
+  --royal-wine: #1a0b11;
+  --royal-wine-soft: #2a0d14;
+  --royal-gold: #e9c46a;
+  --royal-gold-soft: #f4dfae;
+  --royal-ivory: #fdf7f5;
+  --royal-blush: #f7eaea;
+  --royal-mist: #efd9dc;
+  --royal-page: #f9efee;
+  --royal-ink: #2a0d14;
+  color-scheme: light;
 }
 
 body {
-  margin: 0;
+  color: var(--royal-ink);
+  background:
+    radial-gradient(1000px 520px at 100% -10%, rgba(168, 14, 51, 0.08), transparent 70%),
+    var(--royal-page);
 }
 
-h1,
-h2 {
-  font-family: var(--heading);
-  font-weight: 500;
-  color: var(--text-h);
+::selection {
+  background: rgba(168, 14, 51, 0.22);
+  color: var(--royal-wine);
 }
 
-h1 {
-  font-size: 56px;
-  letter-spacing: -1.68px;
-  margin: 32px 0;
-  @media (max-width: 1024px) {
-    font-size: 36px;
-    margin: 20px 0;
+/* Dark wine surfaces: silk gradient with a ruby glow and a gold sheen */
+[class~="bg-[#1A0B11]"] {
+  background-color: var(--royal-wine);
+  background-image:
+    radial-gradient(140% 120% at 0% 0%, rgba(168, 14, 51, 0.45) 0%, rgba(26, 11, 17, 0) 62%),
+    radial-gradient(90% 90% at 100% 100%, rgba(233, 196, 106, 0.14) 0%, rgba(26, 11, 17, 0) 58%),
+    linear-gradient(160deg, #2b1019 0%, #150a0f 100%);
+}
+
+/* POS work areas: soft ruby silk over ivory paper */
+[class*="bg-[#EEF1EF]"],
+[class*="bg-[#F9EFEE]"] {
+  background-color: var(--royal-page);
+  background-image:
+    radial-gradient(900px 460px at 100% -10%, rgba(168, 14, 51, 0.07) 0%, rgba(249, 239, 238, 0) 70%),
+    linear-gradient(180deg, #fcf4f3 0%, #f9efee 55%, #f6ebeb 100%);
+}
+
+/* Solid ruby blocks get a polished bevel */
+[class*="bg-[#A80E33]"]:not([class*="bg-[#A80E33]/"]) {
+  background-image: linear-gradient(160deg, #b8133b 0%, #a80e33 55%, #910c2c 100%);
+}
+
+/* Dark wine pill tabs and header strips */
+[class*="bg-[#2A0D14]"]:not([class*="bg-[#2A0D14]/"]) {
+  background-image: linear-gradient(160deg, #3a1020 0%, #2a0d14 60%, #200a11 100%);
+}
+
+/* Small-screen safety: flex children must be allowed to shrink,
+   so one wide table cannot push the whole page past the screen. */
+.flex-1,
+main {
+  min-width: 0;
+}
+
+/* On phones, a data table scrolls inside its own card instead of squashing
+   its columns together. */
+@media (max-width: 640px) {
+  .overflow-x-auto > table {
+    min-width: 560px;
   }
 }
-h2 {
-  font-size: 24px;
-  line-height: 118%;
-  letter-spacing: -0.24px;
-  margin: 0 0 8px;
-  @media (max-width: 1024px) {
-    font-size: 20px;
-  }
-}
-p {
-  margin: 0;
+
+/* Thin royal scrollbars */
+* {
+  scrollbar-color: rgba(168, 14, 51, 0.45) transparent;
+  scrollbar-width: thin;
 }
 
-code,
-.counter {
-  font-family: var(--mono);
-  display: inline-flex;
-  border-radius: 4px;
-  color: var(--text-h);
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
 }
 
-code {
-  font-size: 15px;
-  line-height: 135%;
-  padding: 4px 8px;
-  background: var(--code-bg);
-} */
+*::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, rgba(168, 14, 51, 0.55), rgba(122, 20, 54, 0.55));
+  border-radius: 999px;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}

@@ -348,19 +348,19 @@ export default function ReturnPOSPage() {
     // UI
     // =========================
     return (
-        <div className="min-h-screen bg-[#EEF1EF] p-4 md:p-6 font-sans text-[#14181C]">
+        <div className="min-h-screen bg-[#F9EFEE] p-4 md:p-6 font-sans text-[#2A0D14]">
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-5 max-w-7xl mx-auto">
 
                 {/* INVOICE SECTION */}
                 <div className="bg-white rounded-2xl shadow-sm border border-black/5 p-4 relative overflow-hidden">
-                    <div className="absolute left-0 top-0 h-full w-1 bg-[#DC2626]" />
+                    <div className="absolute left-0 top-0 h-full w-1 bg-[#D31B3C]" />
 
-                    <h2 className="text-[11px] font-semibold tracking-widest text-[#DC2626] uppercase">
+                    <h2 className="text-[11px] font-semibold tracking-widest text-[#D31B3C] uppercase">
                         Invoice
                     </h2>
 
-                    <div className="mt-2 flex items-center gap-2 rounded-xl border border-black/10 bg-[#FAFAF8] focus-within:ring-2 focus-within:ring-[#DC2626]/30 focus-within:border-[#DC2626] transition">
-                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" className="ml-3 shrink-0 text-[#DC2626]/70">
+                    <div className="mt-2 flex items-center gap-2 rounded-xl border border-black/10 bg-[#FDF7F5] focus-within:ring-2 focus-within:ring-[#D31B3C]/30 focus-within:border-[#D31B3C] transition">
+                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" className="ml-3 shrink-0 text-[#D31B3C]/70">
                             <path d="M6 2h9l3 3v17H6V2z" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" />
                             <path d="M9 9h6M9 13h6M9 17h4" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
                         </svg>
@@ -374,7 +374,7 @@ export default function ReturnPOSPage() {
                         />
                         {loading && (
                             <div className="pr-3">
-                                <div className="animate-spin h-5 w-5 border-2 border-[#DC2626] border-t-transparent rounded-full" />
+                                <div className="animate-spin h-5 w-5 border-2 border-[#D31B3C] border-t-transparent rounded-full" />
                             </div>
                         )}
                     </div>
@@ -382,7 +382,7 @@ export default function ReturnPOSPage() {
                     <button
                         onClick={loadInvoice}
                         disabled={loading}
-                        className="bg-[#4338CA] hover:bg-[#372FA6] text-white w-full mt-3 p-3 rounded-xl font-medium text-[14px] cursor-pointer transition disabled:opacity-50 disabled:cursor-not-allowed"
+                        className="bg-[#7A1436] hover:bg-[#5F0F29] text-white w-full mt-3 p-3 rounded-xl font-medium text-[14px] cursor-pointer transition disabled:opacity-50 disabled:cursor-not-allowed"
                     >
                         {loading ? "Loading..." : "Load invoice"}
                     </button>
@@ -438,7 +438,7 @@ export default function ReturnPOSPage() {
                                                 min={0}
                                                 max={item.quantity}
                                                 value={returnedQty || ''}
-                                                className="border border-black/10 bg-[#FAFAF8] rounded-lg px-2 py-1.5 w-20 font-mono text-[13px] outline-none focus:ring-2 focus:ring-[#DC2626]/30 focus:border-[#DC2626] transition"
+                                                className="border border-black/10 bg-[#FDF7F5] rounded-lg px-2 py-1.5 w-20 font-mono text-[13px] outline-none focus:ring-2 focus:ring-[#D31B3C]/30 focus:border-[#D31B3C] transition"
                                                 onChange={(e) => {
                                                     const val = parseInt(e.target.value) || 0;
                                                     if (val >= 0 && val <= item.quantity) {
@@ -459,7 +459,7 @@ export default function ReturnPOSPage() {
                                         </div>
 
                                         {returnedQty > 0 && (
-                                            <div className="mt-1 text-[11px] text-green-600">
+                                            <div className="mt-1 text-[11px] text-rose-600">
                                                 Refund: Rs {returnItems.find(r => r.productId === item.productId)?.total?.toFixed(2) || '0.00'}
                                             </div>
                                         )}
@@ -472,11 +472,11 @@ export default function ReturnPOSPage() {
 
                 {/* REPLACEMENT SECTION */}
                 <div className="bg-white rounded-2xl shadow-sm border border-black/5 p-4 relative">
-                    <h2 className="text-[11px] font-semibold tracking-widest text-[#0B6E4F] uppercase">
+                    <h2 className="text-[11px] font-semibold tracking-widest text-[#A80E33] uppercase">
                         Replacement
                     </h2>
 
-                    <div className="mt-2 flex items-center gap-2 rounded-xl border border-black/10 bg-[#FAFAF8] focus-within:ring-2 focus-within:ring-[#0B6E4F]/30 focus-within:border-[#0B6E4F] transition">
+                    <div className="mt-2 flex items-center gap-2 rounded-xl border border-black/10 bg-[#FDF7F5] focus-within:ring-2 focus-within:ring-[#A80E33]/30 focus-within:border-[#A80E33] transition">
                         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" className="ml-3 shrink-0 text-black/35">
                             <circle cx="11" cy="11" r="7" stroke="currentColor" strokeWidth="1.8" />
                             <path d="M21 21l-4.35-4.35" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
@@ -499,10 +499,10 @@ export default function ReturnPOSPage() {
                                         setSearch("");
                                         setShowResults(false);
                                     }}
-                                    className="px-4 py-3 hover:bg-[#F3F6F4] cursor-pointer transition border-b border-black/5 last:border-0 text-[14px] flex justify-between"
+                                    className="px-4 py-3 hover:bg-[#F7EAEA] cursor-pointer transition border-b border-black/5 last:border-0 text-[14px] flex justify-between"
                                 >
                                     <span>{p.name}</span>
-                                    <span className="font-mono text-[#0B6E4F]">Rs {p.price}</span>
+                                    <span className="font-mono text-[#A80E33]">Rs {p.price}</span>
                                 </div>
                             ))}
                         </div>
@@ -524,7 +524,7 @@ export default function ReturnPOSPage() {
                                     <div className="flex gap-2 items-center">
                                         <button
                                             onClick={() => updateReplacementQty(item.productId, item.quantity - 1)}
-                                            className="w-6 h-6 flex items-center justify-center bg-[#F3F6F4] text-black/60 rounded-full hover:bg-[#E7ECE9] cursor-pointer transition text-sm leading-none"
+                                            className="w-6 h-6 flex items-center justify-center bg-[#F7EAEA] text-black/60 rounded-full hover:bg-[#EFD9DC] cursor-pointer transition text-sm leading-none"
                                         >
                                             −
                                         </button>
@@ -533,7 +533,7 @@ export default function ReturnPOSPage() {
 
                                         <button
                                             onClick={() => updateReplacementQty(item.productId, item.quantity + 1)}
-                                            className="w-6 h-6 flex items-center justify-center bg-[#F3F6F4] text-black/60 rounded-full hover:bg-[#E7ECE9] cursor-pointer transition text-sm leading-none"
+                                            className="w-6 h-6 flex items-center justify-center bg-[#F7EAEA] text-black/60 rounded-full hover:bg-[#EFD9DC] cursor-pointer transition text-sm leading-none"
                                         >
                                             +
                                         </button>
@@ -554,7 +554,7 @@ export default function ReturnPOSPage() {
                 {/* SUMMARY SECTION */}
                 <div className="space-y-5">
 
-                    <div className="bg-[#12171A] rounded-2xl p-5 shadow-sm space-y-3">
+                    <div className="bg-[#1A0B11] rounded-2xl p-5 shadow-sm space-y-3">
                         <div className="flex items-center justify-between">
                             <span className="text-[11px] tracking-widest uppercase text-white/40 font-semibold">
                                 Return Total
@@ -593,9 +593,9 @@ export default function ReturnPOSPage() {
                             </p>
                             <p
                                 className={`mt-1 font-mono text-4xl font-semibold tabular-nums ${balance > 0
-                                    ? "text-[#F87171] [text-shadow:0_0_18px_rgba(248,113,113,0.35)]"
+                                    ? "text-[#FF8E8E] [text-shadow:0_0_18px_rgba(248,113,113,0.35)]"
                                     : balance < 0
-                                        ? "text-[#4ADE9A] [text-shadow:0_0_18px_rgba(74,222,154,0.35)]"
+                                        ? "text-[#E9C46A] [text-shadow:0_0_18px_rgba(233,196,106,0.35)]"
                                         : "text-white/50"
                                     }`}
                             >
@@ -612,7 +612,7 @@ export default function ReturnPOSPage() {
                             Reason for Return/Exchange
                         </label>
                         <textarea
-                            className="w-full border border-black/10 bg-[#FAFAF8] rounded-xl p-3 text-[14px] outline-none focus:ring-2 focus:ring-black/10 transition resize-none"
+                            className="w-full border border-black/10 bg-[#FDF7F5] rounded-xl p-3 text-[14px] outline-none focus:ring-2 focus:ring-black/10 transition resize-none"
                             rows={3}
                             value={reason}
                             onChange={(e) => setReason(e.target.value)}
@@ -624,7 +624,7 @@ export default function ReturnPOSPage() {
                             disabled={loading || (returnItems.length === 0 && replacementItems.length === 0)}
                             className={`w-full p-3.5 rounded-xl font-semibold tracking-wide cursor-pointer transition shadow-sm ${loading || (returnItems.length === 0 && replacementItems.length === 0)
                                 ? "bg-gray-300 text-gray-500 cursor-not-allowed"
-                                : "bg-[#0B6E4F] hover:bg-[#0A5F44] text-white"
+                                : "bg-[#A80E33] hover:bg-[#8A0B2A] text-white"
                                 }`}
                         >
                             {loading ? "Processing..." : "Process Exchange"}

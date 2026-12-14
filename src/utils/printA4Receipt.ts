@@ -383,7 +383,7 @@ export async function printA4Receipt(data: ReceiptData): Promise<void> {
     /* OUTSTANDING - Reduced */
     .outstanding-box {
       background: #fef3f2;
-      border: 1px solid #dc2626;
+      border: 1px solid #D31B3C;
       padding: 2px 6px;
       margin: 2px 0;
       display: flex;
@@ -423,8 +423,8 @@ export async function printA4Receipt(data: ReceiptData): Promise<void> {
     .bulk-discount-info {
       margin: 2px 0;
       padding: 2px 6px;
-      background: #f0f7ff;
-      border: 1px solid #d4e0ef;
+      background: #FBF0F2;
+      border: 1px solid #E7CBD0;
       font-size: 7.5pt;
       flex-shrink: 0;
       display: flex;

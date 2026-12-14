@@ -92,7 +92,7 @@ export default function CustomerFormModal({
 
     return (
         <div className="fixed inset-0 bg-black/60 flex items-center justify-center z-50 p-4 overflow-y-auto">
-            <div className="bg-white border border-gray-300 rounded-sm w-full max-w-2xl shadow-xl max-h-[90vh] overflow-y-auto">
+            <div className="bg-white border border-black/5 rounded-2xl w-full max-w-2xl shadow-2xl max-h-[90vh] overflow-y-auto">
                 <div className="px-5 py-4 border-b border-gray-300 bg-gray-50 sticky top-0 z-10">
                     <h2 className="text-sm font-bold tracking-wider text-gray-800 uppercase">
                         Create Customer

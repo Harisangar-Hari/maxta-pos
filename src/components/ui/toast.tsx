@@ -31,7 +31,7 @@ export default function Toast() {
         }
 
         ${type === "success"
-          ? "bg-green-600"
+          ? "bg-rose-600"
           : "bg-red-600"
         }
       `}

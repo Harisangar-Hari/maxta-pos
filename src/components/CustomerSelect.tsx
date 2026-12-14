@@ -206,7 +206,7 @@ export default function CustomerSelect({
                                         ? "bg-gray-100"
                                         : "hover:bg-gray-50"
                                     } ${c.id === selectedCustomerId
-                                        ? "bg-blue-50"
+                                        ? "bg-purple-50"
                                         : ""
                                     }`}
                             >

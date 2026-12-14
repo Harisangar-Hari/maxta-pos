@@ -1,5 +1,5 @@
 //src/utils/PrintReceipt.ts
-import logoSrc from "../assets/logo.jpeg";
+import logoSrc from "../assets/logo.png";
 
 export interface PrintItem {
   name: string;

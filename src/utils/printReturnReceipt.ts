@@ -1,5 +1,5 @@
 // src/utils/printReturnReceipt.ts
-import logo from "../assets/logo.jpeg";
+import logo from "../assets/logo.png";
 
 interface Item {
   name: string;

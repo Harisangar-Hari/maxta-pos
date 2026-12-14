@@ -1,7 +1,7 @@
 // logoToBase64.ts
 // Call this once when your app loads, then pass the result into printReceipt()
 
-import logoUrl from "../assets/logo.jpeg";
+import logoUrl from "../assets/logo.png";
 
 export async function loadLogoAsBase64(): Promise<string> {
     const response = await fetch(logoUrl);

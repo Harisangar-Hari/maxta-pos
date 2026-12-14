@@ -27,7 +27,7 @@ export default function CustomerOutstandingDisplay({
                     Outstanding Balance
                 </span>
                 <span
-                    className={`font-mono font-bold text-lg ${hasOutstanding ? "text-red-600" : "text-green-600"
+                    className={`font-mono font-bold text-lg ${hasOutstanding ? "text-red-600" : "text-rose-600"
                         }`}
                 >
                     Rs {creditBalance.toFixed(2)}
@@ -38,7 +38,7 @@ export default function CustomerOutstandingDisplay({
                     ⚠️ Customer has outstanding balance of Rs {creditBalance.toFixed(2)}
                 </p>
             ) : (
-                <p className="text-[10px] text-green-500 mt-1">✅ No outstanding balance</p>
+                <p className="text-[10px] text-rose-500 mt-1">✅ No outstanding balance</p>
             )}
         </div>
     );
